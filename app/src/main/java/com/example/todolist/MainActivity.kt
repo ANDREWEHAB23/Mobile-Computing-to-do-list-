@@ -1,4 +1,3 @@
-
 package com.example.todolist
 
 import android.content.Intent
@@ -10,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -63,6 +63,16 @@ class MainActivity : ComponentActivity() {
                                 )
                             },
                             actions = {
+                                IconButton(
+                                    onClick = {
+                                        startActivity(Intent(this@MainActivity, ChatActivity::class.java))
+                                    }
+                                ) {
+                                    Icon(
+                                        Icons.Default.AutoAwesome,
+                                        contentDescription = "AI Assistant"
+                                    )
+                                }
                                 IconButton(
                                     onClick = {
                                         startActivity(
