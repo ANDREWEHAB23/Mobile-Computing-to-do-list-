@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -28,6 +31,12 @@
             android:exported="false"
             android:label="Task Detail"
             android:theme="@style/Theme.ToDoList" />
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:label="AI Assistant"
+            android:theme="@style/Theme.ToDoList"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".SettingsActivity"
             android:exported="false" />
