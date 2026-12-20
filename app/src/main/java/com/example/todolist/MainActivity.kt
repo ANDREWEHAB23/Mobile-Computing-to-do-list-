@@ -15,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.todolist.data.settings.SortOrder
@@ -63,6 +64,24 @@ class MainActivity : ComponentActivity() {
                                 )
                             },
                             actions = {
+                                FilledTonalButton(
+                                    onClick = {
+                                        val launchIntent =
+                                            packageManager.getLaunchIntentForPackage("com.example.focus_companion")
+                                        if (launchIntent != null) {
+                                            startActivity(launchIntent)
+                                        } else {
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                "Flutter Quick To-Do app is not installed",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
+                                    },
+                                    contentPadding = PaddingValues(horizontal = 12.dp)
+                                ) {
+                                    Text("Flutter")
+                                }
                                 IconButton(
                                     onClick = {
                                         startActivity(Intent(this@MainActivity, ChatActivity::class.java))
@@ -89,7 +108,6 @@ class MainActivity : ComponentActivity() {
                                     )
                                 }
                             },
-
                             colors = TopAppBarDefaults.topAppBarColors(
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                                 titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -110,30 +128,20 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
-
                 ) { innerPadding ->
-                    ResponsiveContainer( // 3lshan yeb'a Responsive layout le different screen sizes
+                    ResponsiveContainer(
                         modifier = Modifier.padding(innerPadding)
                     ) {
-
                         TaskListContent(
                             tasks = sortedTasks,
-
                             selectedFilter = selectedFilter,
-
                             onFilterChange = {
                                 selectedFilter = it
                             },
-
                             onToggleCompletion = { taskId ->
-
-                                val task = tasks.find {
-                                    it.id == taskId
-                                }
-
+                                val task = tasks.find { it.id == taskId }
                                 if (task != null) {
                                     taskViewModel.toggleTaskCompletion(task)
-
                                     Toast.makeText(
                                         this@MainActivity,
                                         "Task updated",
@@ -141,21 +149,14 @@ class MainActivity : ComponentActivity() {
                                     ).show()
                                 }
                             },
-
                             onEditTask = { task ->
                                 taskToEdit = task
                                 isDialogVisible = true
                             },
-
                             onDeleteTask = { taskId ->
-
-                                val task = tasks.find {
-                                    it.id == taskId
-                                }
-
+                                val task = tasks.find { it.id == taskId }
                                 if (task != null) {
                                     taskViewModel.deleteTask(task)
-
                                     Toast.makeText(
                                         this@MainActivity,
                                         "Task deleted",
@@ -163,39 +164,17 @@ class MainActivity : ComponentActivity() {
                                     ).show()
                                 }
                             },
-
                             onTaskClick = { task ->
-
                                 val intent = Intent(
                                     this@MainActivity,
                                     TaskDetailActivity::class.java
                                 ).apply {
-                                    putExtra(
-                                        TaskDetailActivity.EXTRA_TITLE,
-                                        task.title
-                                    )
-
-                                    putExtra(
-                                        TaskDetailActivity.EXTRA_DESCRIPTION,
-                                        task.description
-                                    )
-
-                                    putExtra(
-                                        TaskDetailActivity.EXTRA_PRIORITY,
-                                        task.priority
-                                    )
-
-                                    putExtra(
-                                        TaskDetailActivity.EXTRA_DUE_DATE,
-                                        task.dueDate
-                                    )
-
-                                    putExtra(
-                                        TaskDetailActivity.EXTRA_COMPLETED,
-                                        task.isCompleted
-                                    )
+                                    putExtra(TaskDetailActivity.EXTRA_TITLE, task.title)
+                                    putExtra(TaskDetailActivity.EXTRA_DESCRIPTION, task.description)
+                                    putExtra(TaskDetailActivity.EXTRA_PRIORITY, task.priority)
+                                    putExtra(TaskDetailActivity.EXTRA_DUE_DATE, task.dueDate)
+                                    putExtra(TaskDetailActivity.EXTRA_COMPLETED, task.isCompleted)
                                 }
-
                                 startActivity(intent)
                             },
                             onShareTask = { task ->
@@ -206,10 +185,7 @@ class MainActivity : ComponentActivity() {
                                             "Due: ${task.dueDate}"
                                 val sendIntent = Intent().apply {
                                     action = Intent.ACTION_SEND
-                                    putExtra(
-                                        Intent.EXTRA_TEXT,
-                                        shareText
-                                    )
+                                    putExtra(Intent.EXTRA_TEXT, shareText)
                                     type = "text/plain"
                                 }
                                 val shareIntent = Intent.createChooser(
