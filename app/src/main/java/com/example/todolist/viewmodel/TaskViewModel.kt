@@ -14,24 +14,21 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 
-class TaskViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository: TaskRepository
+class TaskViewModel(application: Application, private val repository: TaskRepository) : //zawdt elrepository 3lshan fe eltetst Mockito 3ayz yt3mel repository msh ha'e'ya
+    AndroidViewModel(application) {
+    constructor(application: Application) :
+            this(application, TaskRepository(AppDatabase.getDatabase(application).taskDao())
+    )
 
-    init {
-        val dao = AppDatabase.getDatabase(application).taskDao()
-        repository = TaskRepository(dao)
+    val tasks: StateFlow<List<Task>> by lazy {//Lazy y3ny mtnfzsh elcode da awl ma t3mel Viewmodel nafezo awl ma hd y3mel Request
+        repository.allTasks.map { entities: List<TaskEntity> -> entities.map { it.toTask() } }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = emptyList()
+            )
     }
-
-    val tasks: StateFlow<List<Task>> = repository.allTasks
-        .map { entities: List<TaskEntity> ->
-            entities.map { it.toTask() }
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList<Task>()
-        )
 
     fun addTask(task: Task) {
         viewModelScope.launch { repository.insert(task.toTaskEntity()) }
